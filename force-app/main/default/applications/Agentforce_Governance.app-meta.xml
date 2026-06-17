@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>Agentforce_Governance</defaultLandingTab>
+    <description>Governance dashboard showing Agentforce Agents, Topics, and Actions</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isServiceCloudConsole>false</isServiceCloudConsole>
+    <label>Agentforce Governance</label>
+    <navType>Standard</navType>
+    <tabs>Agentforce_Governance</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

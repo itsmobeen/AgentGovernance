@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title="Agentforce Governance" icon-name="standard:bot">
+        <div class="slds-m-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading governance data..." size="medium"></lightning-spinner>
+            </template>
+
+            <template if:true={hasError}>
+                <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:false={hasError}>
+                    <template if:true={hasData}>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">
+                            Showing {agentCount} agent(s) with their topics and actions.
+                        </p>
+                        <lightning-tree-grid
+                            columns={columns}
+                            data={treeData}
+                            key-field="id"
+                            expanded-rows={expandedRows}
+                        ></lightning-tree-grid>
+                    </template>
+                    <template if:false={hasData}>
+                        <div class="slds-illustration slds-illustration_small slds-m-top_large">
+                            <div class="slds-illustration__text">
+                                <h3 class="slds-text-heading_medium">No Agentforce data found</h3>
+                                <p class="slds-text-body_regular">
+                                    No Agents, Topics, or Actions were found in this org.
+                                    Ensure Agentforce is configured and you have the required permissions.
+                                </p>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
